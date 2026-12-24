@@ -283,7 +283,12 @@ public final class SellUi {
             int shulkerBoxesKept;
         }
 
-        private void sellStack(ServerPlayer player, ItemStack stack, long unitSell, SaleTotals totals) {
+                private void sellStack(ServerPlayer player, ItemStack stack, long unitSell, SaleTotals totals) {
+            PriceRegistry.PriceEntry entry = prices.resolve(stack);
+            if (entry != null) {
+                unitSell = manager.getEffectiveSellPrice(entry, unitSell);
+            }
+
             ItemStack sold = stack.copyWithCount(1);
             SellService.SaleSplit split = SellService.sellHandWithRouting(manager, player, stack, stack.getCount(), unitSell);
             totals.summary.add(sold, split.orderGiven(), split.orderPayout());
@@ -304,6 +309,8 @@ public final class SellUi {
                 totals.balanceBlocked += split.serverRemaining();
                 return;
             }
+
+            manager.getMarketPrices().recordSell(entry.key(), split.serverRemaining());
 
             if (EconomyConfig.get().selling.dailyLimit > 0) {
                 manager.recordDailySell(player.getUUID(), potential);
