@@ -768,7 +768,15 @@ public class EconomyManager {
 
     return marketPrices.applyBuyMultiplier(entry.key(), price);
     }
+public long getEffectiveSellPrice(String entryKey, long baseSellPrice) {
+    if (baseSellPrice <= 0) return baseSellPrice;
 
+    return marketPrices.applySellMultiplier(entryKey, baseSellPrice);
+}
+
+public long getEffectiveSellPrice(PriceRegistry.PriceEntry entry, long baseSellPrice) {
+    return getEffectiveSellPrice(entry.key(), baseSellPrice);
+}
     public Map<UUID, Long> getBalances() {
         return Map.copyOf(balances);
     }
