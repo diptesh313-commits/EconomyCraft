@@ -254,6 +254,7 @@ public MarketPricing marketPricing = new MarketPricing();
                 throw new IllegalStateException("config.json parsed to null");
             }
             fillMissingSections(parsed);
+            validateMarketPricing(parsed.marketPricing);
             parsed.economy.taxRate = clampPercentage("economy.tax_rate", parsed.economy.taxRate);
             if (parsed.economy.dailyReward < 0) {
                 LOGGER.warn("[EconomyCraft] economy.daily_reward ({}) is negative; clamping to 0.", parsed.economy.dailyReward);
