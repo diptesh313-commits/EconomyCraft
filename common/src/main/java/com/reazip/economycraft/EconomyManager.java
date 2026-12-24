@@ -759,7 +759,14 @@ public class EconomyManager {
     }
 
     public long getEffectiveBuyPrice(PriceRegistry.PriceEntry entry) {
-        return getEffectiveBuyPrice(entry.unitBuy(), isDynamicPricingActive(entry.category(), entry.dynamicPriceEnabled()));
+    long price = getEffectiveBuyPrice(
+            entry.unitBuy(),
+            isDynamicPricingActive(entry.category(), entry.dynamicPriceEnabled())
+    );
+
+    if (price <= 0) return price;
+
+    return marketPrices.applyBuyMultiplier(entry.key(), price);
     }
 
     public Map<UUID, Long> getBalances() {
