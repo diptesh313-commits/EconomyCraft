@@ -729,6 +729,10 @@ public class EconomyManager {
         return prices;
     }
 
+    public MarketPriceEngine getMarketPrices() {
+    return marketPrices;
+    }
+
     public void markActive(UUID player) {
         dynamicPrices.markActive(player);
     }
