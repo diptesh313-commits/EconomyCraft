@@ -434,6 +434,8 @@ public class EconomyManager {
         AsyncFileWriter.writeAsync(dailySellFile, GSON.toJson(new HashMap<>(dailySells), DAILY_SELL_TYPE));
         AsyncFileWriter.writeAsync(statsFile, GSON.toJson(new HashMap<>(stats), STATS_TYPE));
         dynamicPrices.flush();
+        marketPrices.flush();
+        
     }
 
     private void loadDaily() {
