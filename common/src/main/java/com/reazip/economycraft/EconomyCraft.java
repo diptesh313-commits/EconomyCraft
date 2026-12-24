@@ -97,6 +97,7 @@ public final class EconomyCraft {
         }
         try {
             eco.maybeRefreshDynamicPrices();
+            eco.getMarketPrices().maybeRefresh();
         } catch (Exception e) {
             LOGGER.error("[EconomyCraft] Failed to refresh dynamic shop prices", e);
         }
