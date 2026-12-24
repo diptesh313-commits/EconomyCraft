@@ -663,7 +663,8 @@ public final class ShopUi {
             }
 
             int toSell = Math.min(amount, have);
-            Long total = ShopDisplay.safeMultiply(entry.unitSell(), toSell);
+            long unitSell = eco.getEffectiveSellPrice(entry, entry.unitSell());
+Long total = ShopDisplay.safeMultiply(unitSell, toSell);
             if (total == null) {
                 EconomySounds.failure(viewer);
                 viewer.sendSystemMessage(t.tr("economycraft.shop.error.price_too_large").withStyle(ChatFormatting.RED));
