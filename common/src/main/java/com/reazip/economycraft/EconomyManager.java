@@ -771,7 +771,8 @@ public class EconomyManager {
 public long getEffectiveSellPrice(String entryKey, long baseSellPrice) {
     if (baseSellPrice <= 0) return baseSellPrice;
 
-    return marketPrices.applySellMultiplier(entryKey, baseSellPrice);
+    long effectiveSell = marketPrices.applySellMultiplier(entryKey, baseSellPrice);
+    return marketPrices.enforceMinimumSpread(0L, effectiveSell);
 }
 
 public long getEffectiveSellPrice(PriceRegistry.PriceEntry entry, long baseSellPrice) {
