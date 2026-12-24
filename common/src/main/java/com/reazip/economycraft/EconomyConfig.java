@@ -39,6 +39,8 @@ public class EconomyConfig {
     public Autosell autosell = new Autosell();
     @SerializedName("dynamic_prices")
     public DynamicPrices dynamicPrices = new DynamicPrices();
+    @SerializedName("market_pricing")
+public MarketPricing marketPricing = new MarketPricing();
     public Auction auction = new Auction();
     public Orders orders = new Orders();
     @SerializedName("transaction_log")
