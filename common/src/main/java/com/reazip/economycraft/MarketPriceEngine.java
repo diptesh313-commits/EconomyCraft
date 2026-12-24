@@ -210,12 +210,21 @@ public final class MarketPriceEngine {
     }
 
     /** Enforces the configured minimum gap between effective buy and sell prices. */
-    public long enforceMinimumSpread(long effectiveBuyPrice, long effectiveSellPrice) {
-        if (effectiveBuyPrice <= 0 || effectiveSellPrice <= 0) return effectiveSellPrice;
-        double spread = Math.clamp(EconomyConfig.get().marketPricing.minimumSpread, 0.0, 1.0);
-        long maximumSell = Math.max(0L, (long) Math.floor(effectiveBuyPrice * (1.0 - spread)));
+        public long enforceMinimumSpread(long effectiveBuyPrice, long effectiveSellPrice) {
+        EconomyConfig.MarketPricing config = EconomyConfig.get().marketPricing;
+
+        if (!config.enabled || effectiveBuyPrice <= 0 || effectiveSellPrice <= 0) {
+            return effectiveSellPrice;
+        }
+
+        double spread = Math.clamp(config.minimumSpread, 0.0, 1.0);
+        long maximumSell = Math.max(
+                0L,
+                (long) Math.floor(effectiveBuyPrice * (1.0 - spread))
+        );
+
         return Math.min(effectiveSellPrice, maximumSell);
-    }
+        }
 
     /** Persists transaction history and calculated multipliers when state changed. */
     public synchronized void flush() {
