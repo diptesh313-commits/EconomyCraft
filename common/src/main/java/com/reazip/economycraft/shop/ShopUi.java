@@ -692,6 +692,7 @@ public final class ShopUi {
                         .withStyle(ChatFormatting.RED));
                 return;
             }
+            eco.getMarketPrices().recordSell(entry.key(), toSell);
             if (EconomyConfig.get().selling.dailyLimit > 0) {
                 eco.recordDailySell(viewer.getUUID(), total);
             }
