@@ -148,6 +148,7 @@ public class EconomyManager {
         this.prices = new PriceRegistry(server);
         this.dynamicPrices = new DynamicPriceEngine(dataDir);
         dynamicPrices.refresh(server, balances);
+        this.marketPrices = new MarketPriceEngine(dataDir);
 
         balanceEvents.registerInternal(transactionLogger::onBalanceChanged);
         balanceEvents.register(this::recordStats);
