@@ -74,8 +74,13 @@ public final class WorthCommand {
             return 0;
         }
 
-        boolean buyable = prices.isBuyable(stack, entry);
+                boolean buyable = prices.isBuyable(stack, entry);
         Long unitSell = prices.getUnitSell(stack, entry);
+
+        if (unitSell != null) {
+            unitSell = eco.getEffectiveSellPrice(entry, unitSell);
+        }
+
         Component msg = CommandTexts.worth(t, itemName, amount, buyable,
                 buyable ? eco.getEffectiveBuyPrice(entry) : 0, unitSell == null ? 0 : unitSell);
         if (msg == null) {
