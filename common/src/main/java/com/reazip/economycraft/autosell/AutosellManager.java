@@ -283,7 +283,10 @@ public final class AutosellManager {
             if (allowed > 0) {
                 long value = unitSell * allowed;
                 var result = eco.addMoney(id, value, EconomySources.SHOP_SALE, EconomyCraft.describeItem(allowed, name), itemKey);
-                if (result.successful()) {
+                                if (result.successful()) {
+                    eco.getMarketPrices().recordSell(
+                            prices.resolve(stack).key(), allowed
+                    );
                     if (limited) eco.recordDailySell(id, value);
                     stack.shrink(allowed);
                     sale.summary.add(shown, allowed, value);
