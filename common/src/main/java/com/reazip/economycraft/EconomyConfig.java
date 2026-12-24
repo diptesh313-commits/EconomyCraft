@@ -132,6 +132,43 @@ public MarketPricing marketPricing = new MarketPricing();
         public int updateMinutes = 60;
     }
 
+    public static class MarketPricing {
+    public boolean enabled = false;
+
+    @SerializedName("buy_enabled")
+    public boolean buyEnabled = true;
+
+    @SerializedName("sell_enabled")
+    public boolean sellEnabled = true;
+
+    @SerializedName("history_minutes")
+    public int historyMinutes = 60;
+
+    @SerializedName("update_minutes")
+    public int updateMinutes = 5;
+
+    @SerializedName("target_buy_volume_per_hour")
+    public long targetBuyVolumePerHour = 64;
+
+    @SerializedName("target_sell_volume_per_hour")
+    public long targetSellVolumePerHour = 64;
+
+    @SerializedName("min_multiplier")
+    public double minMultiplier = 0.5;
+
+    @SerializedName("max_multiplier")
+    public double maxMultiplier = 3.0;
+
+    @SerializedName("max_change_per_update")
+    public double maxChangePerUpdate = 0.05;
+
+    @SerializedName("recovery_per_update")
+    public double recoveryPerUpdate = 0.02;
+
+    @SerializedName("minimum_spread")
+    public double minimumSpread = 0.10;
+    }
+
     public static class Auction {
         public boolean enabled = true;
         @SerializedName("expiration_hours")
