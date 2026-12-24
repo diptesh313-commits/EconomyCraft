@@ -87,6 +87,7 @@ public class EconomyManager {
     private final BalanceEventDispatcher balanceEvents;
     private final BalanceMutationEngine balanceMutations;
     private final DynamicPriceEngine dynamicPrices;
+    private final MarketPriceEngine marketPrices;
 
     private Objective objective;
     private final DeliveryManager deliveries;
