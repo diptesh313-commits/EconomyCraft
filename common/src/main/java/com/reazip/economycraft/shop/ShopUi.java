@@ -445,7 +445,8 @@ public final class ShopUi {
                 List<Component> lore = new ArrayList<>();
                 Component buyLore = MenuUiSupport.labeledValue(t, t.tr("economycraft.shop.label.buy"), EconomyCraft.formatMoney(unitBuy), MenuUiSupport.LABEL_PRIMARY_COLOR);
                 if (canSell) {
-                    Component sellLore = MenuUiSupport.labeledValue(t, t.tr("economycraft.shop.label.sell"), EconomyCraft.formatMoney(entry.unitSell()), MenuUiSupport.LABEL_PRIMARY_COLOR);
+                    long unitSell = eco.getEffectiveSellPrice(entry, entry.unitSell());
+Component sellLore = MenuUiSupport.labeledValue(t, t.tr("economycraft.shop.label.sell"), EconomyCraft.formatMoney(unitSell), MenuUiSupport.LABEL_PRIMARY_COLOR);
                     lore.add(MenuUiSupport.joinLore(buyLore, sellLore));
                 } else {
                     lore.add(buyLore);
@@ -453,7 +454,7 @@ public final class ShopUi {
 
                 if (stackSize > 1) {
                     Long buyStack = ShopDisplay.safeMultiply(unitBuy, stackSize);
-                    Long sellStack = ShopDisplay.safeMultiply(entry.unitSell(), stackSize);
+                    Long sellStack = ShopDisplay.safeMultiply(unitSell, stackSize);
                     if (buyStack != null) {
                         Component label = t.tr("economycraft.shop.label.stack", stackSize);
                         if (canSell && sellStack != null) {
