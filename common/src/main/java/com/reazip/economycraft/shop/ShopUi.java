@@ -633,7 +633,7 @@ public final class ShopUi {
                         .withStyle(ChatFormatting.RED));
                 return;
             }
-
+            eco.getMarketPrices().recordBuy(entry.key(), amount);
             boolean stored = giveToPlayer(base, amount);
 
             EconomySounds.success(viewer);
