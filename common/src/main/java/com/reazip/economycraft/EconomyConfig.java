@@ -301,6 +301,7 @@ public MarketPricing marketPricing = new MarketPricing();
         if (config.selling == null) config.selling = new Selling();
         if (config.autosell == null) config.autosell = new Autosell();
         if (config.dynamicPrices == null) config.dynamicPrices = new DynamicPrices();
+        if (config.marketPricing == null) config.marketPricing = new MarketPricing();
         if (config.auction == null) config.auction = new Auction();
         if (config.orders == null) config.orders = new Orders();
         if (config.transactionLog == null) config.transactionLog = new TransactionLog();
