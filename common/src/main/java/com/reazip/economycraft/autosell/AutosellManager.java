@@ -236,10 +236,13 @@ public final class AutosellManager {
             boolean offhand = i == Inventory.INVENTORY_SIZE;
             ItemStack stack = offhand ? player.getOffhandItem() : inv.getItem(i);
             if (stack.isEmpty() || (items != null && !items.contains(stack.getItem()))) continue;
-            PriceEntry entry = prices.resolve(stack);
+                        PriceEntry entry = prices.resolve(stack);
             if (entry == null || !keys.contains(entry.key())) continue;
-            Long unitSell = SellService.sellableUnitSell(prices, stack);
-            if (unitSell == null) continue;
+
+            Long baseUnitSell = SellService.sellableUnitSell(prices, stack);
+            if (baseUnitSell == null) continue;
+
+            long unitSell = eco.getEffectiveSellPrice(entry, baseUnitSell);
 
             sellStack(player, eco, stack, stack.getCount(), unitSell, sale);
             if (stack.isEmpty()) {
