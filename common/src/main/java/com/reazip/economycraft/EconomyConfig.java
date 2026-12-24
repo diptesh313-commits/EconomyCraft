@@ -393,7 +393,29 @@ public MarketPricing marketPricing = new MarketPricing();
     private static double clampPercentage(String fieldName, double value) {
         return clampRange(fieldName, value, 0.0, 1.0, " (decimal factor, e.g. 0.1 = 10%)");
     }
+private static void validateMarketPricing(MarketPricing config) {
+    config.historyMinutes = Math.max(1, config.historyMinutes);
+    config.updateMinutes = Math.max(1, config.updateMinutes);
 
+    config.targetBuyVolumePerHour = Math.max(1L, config.targetBuyVolumePerHour);
+    config.targetSellVolumePerHour = Math.max(1L, config.targetSellVolumePerHour);
+
+    config.minMultiplier = clampRange(
+            "market_pricing.min_multiplier", config.minMultiplier, 0.01, 100.0, "");
+    config.maxMultiplier = clampRange(
+            "market_pricing.max_multiplier", config.maxMultiplier, 0.01, 100.0, "");
+
+    if (config.maxMultiplier < config.minMultiplier) {
+        config.maxMultiplier = config.minMultiplier;
+    }
+
+    config.maxChangePerUpdate = clampPercentage(
+            "market_pricing.max_change_per_update", config.maxChangePerUpdate);
+    config.recoveryPerUpdate = clampPercentage(
+            "market_pricing.recovery_per_update", config.recoveryPerUpdate);
+    config.minimumSpread = clampPercentage(
+            "market_pricing.minimum_spread", config.minimumSpread);
+}
     private static int clampRetentionDays(int days) {
         if (days < MIN_TRANSACTION_LOG_RETENTION_DAYS) {
             LOGGER.warn("[EconomyCraft] transaction_log.retention_days ({}) is below the minimum of {} day(s); clamping to {}.",
