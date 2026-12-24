@@ -45,6 +45,20 @@
     "min_active_days": 30,
     "update_minutes": 60
   },
+  "market_pricing": {
+    "enabled": false,
+    "buy_enabled": true,
+    "sell_enabled": true,
+    "history_minutes": 60,
+    "update_minutes": 5,
+    "target_buy_volume_per_hour": 64,
+    "target_sell_volume_per_hour": 64,
+    "min_multiplier": 0.5,
+    "max_multiplier": 3.0,
+    "max_change_per_update": 0.05,
+    "recovery_per_update": 0.02,
+    "minimum_spread": 0.10
+  },
   "auction": {
     "enabled": true,
     "expiration_hours": 168,
