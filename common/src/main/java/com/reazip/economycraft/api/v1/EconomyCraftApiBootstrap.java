@@ -221,18 +221,30 @@ final class PriceApiImpl implements PriceApi {
     }
 
     private ItemPrice toApi(PriceRegistry.PriceEntry entry) {
-        EconomyManager manager = manager();
-        return new ItemPrice(
-                entry.key(),
-                entry.id().asString(),
-                entry.category(),
-                entry.stack(),
-                entry.unitBuy() > 0 ? OptionalLong.of(manager.getEffectiveBuyPrice(entry)) : OptionalLong.empty(),
-                entry.unitSell() > 0 ? OptionalLong.of(entry.unitSell()) : OptionalLong.empty(),
-                entry.customItem() != null,
-                manager.getPrices().createPrototype(entry)
-        );
-    }
+    EconomyManager manager = manager();
+
+    ItemStack prototype = manager.getPrices().createPrototype(entry);
+    Long baseSellPrice = manager.getPrices().getUnitSell(prototype, entry);
+
+    OptionalLong effectiveBuyPrice = entry.unitBuy() > 0
+            ? OptionalLong.of(manager.getEffectiveBuyPrice(entry))
+            : OptionalLong.empty();
+
+    OptionalLong effectiveSellPrice = baseSellPrice != null && baseSellPrice > 0
+            ? OptionalLong.of(manager.getEffectiveSellPrice(entry, baseSellPrice))
+            : OptionalLong.empty();
+
+    return new ItemPrice(
+            entry.key(),
+            entry.id().asString(),
+            entry.category(),
+            entry.stack(),
+            effectiveBuyPrice,
+            effectiveSellPrice,
+            entry.customItem() != null,
+            prototype
+    );
+}
 }
 
 final class LeaderboardApiImpl implements LeaderboardApi {
