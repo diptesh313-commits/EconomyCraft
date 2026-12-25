@@ -106,8 +106,16 @@ public final class SellUi {
             acc.count += stack.getCount();
         }
 
+                private Long effectiveSellPrice(ItemStack stack) {
+            Long baseSell = SellService.sellableUnitSell(prices, stack);
+            if (baseSell == null) return null;
+
+            PriceRegistry.PriceEntry entry = prices.resolve(stack);
+            return entry == null ? baseSell : manager.getEffectiveSellPrice(entry, baseSell);
+        }
+
         private void previewStack(ItemStack stack, PreviewAccumulator acc) {
-            addPreview(acc, stack, SellService.sellableUnitSell(prices, stack));
+            addPreview(acc, stack, effectiveSellPrice(stack));
         }
 
         private NonNullList<ItemStack> readShulkerContents(ItemStack box) {
@@ -140,7 +148,7 @@ public final class SellUi {
             long before = acc.total;
             for (ItemStack innerStack : inner) {
                 if (innerStack.isEmpty()) continue;
-                Long unitSell = SellService.sellableUnitSell(prices, innerStack);
+                                Long unitSell = effectiveSellPrice(innerStack);
                 if (unitSell == null) {
                     allSellable = false;
                     continue;
@@ -310,7 +318,9 @@ public final class SellUi {
                 return;
             }
 
-            manager.getMarketPrices().recordSell(entry.key(), split.serverRemaining());
+            if (entry != null) {
+    manager.getMarketPrices().recordSell(entry.key(), split.serverRemaining());
+            }
 
             if (EconomyConfig.get().selling.dailyLimit > 0) {
                 manager.recordDailySell(player.getUUID(), potential);
