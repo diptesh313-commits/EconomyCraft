@@ -95,9 +95,10 @@ public final class EconomyCraft {
         } catch (Exception e) {
             LOGGER.error("[EconomyCraft] Failed to process auction expirations", e);
         }
-        try {
+                try {
             eco.maybeRefreshDynamicPrices();
             eco.getMarketPrices().maybeRefresh();
+            eco.getMarketPrices().flush();
         } catch (Exception e) {
             LOGGER.error("[EconomyCraft] Failed to refresh dynamic shop prices", e);
         }
