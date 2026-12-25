@@ -244,7 +244,7 @@ public final class AutosellManager {
 
             long unitSell = eco.getEffectiveSellPrice(entry, baseUnitSell);
 
-            sellStack(player, eco, stack, stack.getCount(), unitSell, sale);
+            sellStack(player, eco, stack, stack.getCount(), unitSell, entry.key(), sale);
             if (stack.isEmpty()) {
                 if (offhand) {
                     player.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
@@ -256,7 +256,7 @@ public final class AutosellManager {
         report(player, eco, sale);
     }
 
-    private void sellStack(ServerPlayer player, EconomyManager eco, ItemStack stack, int amount, long unitSell, Sale sale) {
+    private void sellStack(ServerPlayer player, EconomyManager eco, ItemStack stack, int amount, long unitSell, String entryKey, Sale sale) {
         UUID id = player.getUUID();
         ItemStack shown = stack.copyWithCount(1);
         String name = stack.getHoverName().getString();
@@ -283,10 +283,8 @@ public final class AutosellManager {
             if (allowed > 0) {
                 long value = unitSell * allowed;
                 var result = eco.addMoney(id, value, EconomySources.SHOP_SALE, EconomyCraft.describeItem(allowed, name), itemKey);
-                                if (result.successful()) {
-                    eco.getMarketPrices().recordSell(
-                            prices.resolve(stack).key(), allowed
-                    );
+                                                if (result.successful()) {
+                    eco.getMarketPrices().recordSell(entryKey, allowed);
                     if (limited) eco.recordDailySell(id, value);
                     stack.shrink(allowed);
                     sale.summary.add(shown, allowed, value);
